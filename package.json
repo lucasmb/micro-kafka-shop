@@ -1,5 +1,5 @@
 {
-  "name": "micro-kafka",
+  "name": "micro-kafka-shop",
   "private": true,
   "scripts": {
     "build": "turbo run build",

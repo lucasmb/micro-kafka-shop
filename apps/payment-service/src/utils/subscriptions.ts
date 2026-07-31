@@ -15,4 +15,6 @@ export const runKafkaSubscriptions = async () => {
 
     await deleteStripeProduct(productId);
   });
+
+  await consumer.run();
 };

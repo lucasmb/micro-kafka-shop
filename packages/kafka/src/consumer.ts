@@ -26,6 +26,8 @@ export const createConsumer = (kafka: Kafka, groupId: string) => {
     console.log("Kafka consumer connected:", groupId);
   };
 
+  const handlers = new Map<string, (message: any) => Promise<void>>();
+
   const subscribe = async (
     topic: string,
     handler: (message: any) => Promise<void>,
@@ -34,9 +36,15 @@ export const createConsumer = (kafka: Kafka, groupId: string) => {
       topic,
       fromBeginning: true,
     });
+    handlers.set(topic, handler);
+  };
 
+  const run = async () => {
     await consumer.run({
-      eachMessage: async ({ topic, partition, message }) => {
+      eachMessage: async ({ topic, message }) => {
+        const handler = handlers.get(topic);
+        if (!handler) return;
+
         try {
           const value = message.value?.toString();
 
@@ -54,5 +62,5 @@ export const createConsumer = (kafka: Kafka, groupId: string) => {
     await consumer.disconnect();
   };
 
-  return { connect, subscribe, disconnect };
+  return { connect, subscribe, run, disconnect };
 };
