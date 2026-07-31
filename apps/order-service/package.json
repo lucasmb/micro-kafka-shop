@@ -1,0 +1,26 @@
+{
+  "name": "order-service",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "dev": "pnpm dlx tsx --env-file=.env --watch src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@repo/types": "workspace:*",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@clerk/fastify": "^3.1.53",
+    "fastify": "^5.10.0",
+    "@repo/order-db": "workspace:*",
+    "@repo/kafka": "workspace:*"
+  }
+}
